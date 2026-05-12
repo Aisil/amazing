@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Путешествия на катере по Ладоге в Карелии</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#0284C7",
+                        surface: "#f8fafc",
+                        "on-surface": "#1e293b",
+                        "on-surface-variant": "#475569",
+                        "surface-container": "#f1f5f9",
+                        "outline-variant": "#cbd5e1"
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                        display: ["Montserrat", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-sans antialiased">
+
+<header class="bg-white/90 backdrop-blur-md shadow-sm w-full sticky top-0 z-50">
+    <div class="flex justify-between items-center w-full px-4 md:px-8 py-4 max-w-7xl mx-auto">
+        <div class="font-display text-xl font-bold text-on-surface">
+            Karelia Water Tours
+        </div>
+        <nav class="hidden md:flex gap-6 items-center">
+            <a class="text-primary font-bold border-b-2 border-primary pb-1 uppercase text-xs tracking-wider" href="#">Маршруты</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors uppercase text-xs tracking-wider" href="#">Аренда</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors uppercase text-xs tracking-wider" href="#">Размещение</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors uppercase text-xs tracking-wider" href="#">Контакты</a>
+        </nav>
+        <button class="hidden md:block bg-primary text-white px-6 py-2 rounded-full font-medium hover:bg-blue-700 transition-colors">
+            Забронировать
+        </button>
+    </div>
+</header>
+
+<section class="relative w-full h-[80vh] flex items-center justify-center m-0 p-0 overflow-hidden">
+    <div class="absolute inset-0 z-0 w-full h-full">
+        <img alt="Ладожские шхеры" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1558284566-b2585f8f8fce?auto=format&fit=crop&q=80&w=2000"/>
+        <div class="absolute inset-0 bg-slate-900/40"></div>
+    </div>
+    
+    <div class="relative z-10 text-center text-white px-4 flex flex-col items-center gap-6 max-w-4xl">
+        <h1 class="font-display text-4xl md:text-6xl font-bold leading-tight drop-shadow-lg">
+            Путешествия на катере по Ладоге в Карелии
+        </h1>
+        <p class="text-lg md:text-xl font-medium drop-shadow-md">
+            Удивительные прогулки для Вашей семьи по уникальным местам наполнение сказочными впечатлениями!
+        </p>
+        <button class="mt-4 bg-white text-primary font-semibold px-8 py-4 rounded-full shadow-lg hover:scale-105 transition-transform duration-300">
+            Выбрать маршрут
+        </button>
+    </div>
+</section>
+
+<main class="w-full max-w-3xl mx-auto px-4 py-16 flex flex-col gap-12">
+    
+    <div class="text-center flex flex-col gap-2 mb-4">
+        <h2 class="font-display text-3xl font-bold text-on-surface">Наши маршруты</h2>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm flex flex-col p-6 gap-6">
+        <div class="flex flex-col gap-2 border-b border-outline-variant/30 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">1. Путешествие на остров Кроликов</h3>
+            <span class="bg-blue-50 text-primary w-fit px-3 py-1 rounded-full text-sm font-semibold">1 час</span>
+        </div>
+        
+        <div class="relative h-64 md:h-80 w-full rounded-xl overflow-hidden bg-slate-100">
+            <div class="absolute inset-0 flex items-center justify-center text-slate-400">
+                <span class="material-symbols-outlined text-5xl">photo_library</span>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <p class="text-on-surface-variant leading-relaxed">Место где каждый взрослый почувствует себя ребёнком! Посетите уникальный контактный зоопарк на острове где кролики живут свободной жизнью.</p>
+            <p class="text-on-surface-variant font-semibold">+ посетим Расколотый камень</p>
+            
+            <div class="border-t border-outline-variant/30 pt-4 flex flex-col gap-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant">Стоимость детский билет до 12 лет</span>
+                    <span class="font-bold text-primary text-lg">1000 руб</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant">Взрослый</span>
+                    <span class="font-bold text-primary text-lg">1300 руб</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="w-full bg-primary text-white font-semibold py-4 rounded-xl hover:bg-blue-700 transition-colors">
+            Оставить заявку
+        </button>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm flex flex-col p-6 gap-6">
+        <div class="flex flex-col gap-2 border-b border-outline-variant/30 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">2. Путешествие на остров Вуоратсу через Расколотый камень</h3>
+            <span class="bg-blue-50 text-primary w-fit px-3 py-1 rounded-full text-sm font-semibold">1.30 мин</span>
+        </div>
+        
+        <div class="relative h-64 md:h-80 w-full rounded-xl overflow-hidden bg-slate-100">
+            <div class="absolute inset-0 flex items-center justify-center text-slate-400">
+                <span class="material-symbols-outlined text-5xl">photo_library</span>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <p class="text-on-surface-variant leading-relaxed">Взгляните на Ладожские шхеры с высоты птичьего полёта и скалистый лабиринт островов окажешься у Вас на ладони, когда Вы поднимитесь на вершину острова Вуоратсу.</p>
+            
+            <div class="border-t border-outline-variant/30 pt-4 flex flex-col gap-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant">Стоимость детский до 12 лет</span>
+                    <span class="font-bold text-primary text-lg">1100 руб</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant">Взрослый</span>
+                    <span class="font-bold text-primary text-lg">2000 руб</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="w-full bg-primary text-white font-semibold py-4 rounded-xl hover:bg-blue-700 transition-colors">
+            Оставить заявку
+        </button>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm flex flex-col p-6 gap-6">
+        <div class="flex flex-col gap-2 border-b border-outline-variant/30 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">3. Путешествие по Ладожским шхерам</h3>
+            <span class="bg-blue-50 text-primary w-fit px-3 py-1 rounded-full text-sm font-semibold">2 часа</span>
+        </div>
+        
+        <div class="relative h-64 md:h-80 w-full rounded-xl overflow-hidden bg-slate-100">
+            <div class="absolute inset-0 flex items-center justify-center text-slate-400">
+                <span class="material-symbols-outlined text-5xl">photo_library</span>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <p class="text-on-surface-variant leading-relaxed">Окунитесь в мир скалистых берегов, архипелага Ладожские шхеры. Эта прогулка для тех, кто хочет увидеть все и сразу!</p>
+            <ul class="list-disc list-inside text-on-surface-variant leading-relaxed">
+                <li>Расколотый камень</li>
+                <li>Остров Вуоратсу</li>
+                <li>Мыс Веры (место силы)</li>
+                <li>Залив Кирпичный</li>
+                <li>Остров Кроликов</li>
+            </ul>
+            
+            <div class="border-t border-outline-variant/30 pt-4 flex flex-col gap-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant">Стоимость детский до 12 лет</span>
+                    <span class="font-bold text-primary text-lg">1300 руб</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant">Взрослый</span>
+                    <span class="font-bold text-primary text-lg">2500 руб</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="w-full bg-primary text-white font-semibold py-4 rounded-xl hover:bg-blue-700 transition-colors">
+            Оставить заявку
+        </button>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm flex flex-col p-6 gap-6">
+        <div class="flex flex-col gap-2 border-b border-outline-variant/30 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">4. Путешествие на остров Валаам + Ладожские шхеры</h3>
+            <span class="bg-blue-50 text-primary w-fit px-3 py-1 rounded-full text-sm font-semibold">5-6 часов</span>
+        </div>
+        
+        <div class="relative h-64 md:h-80 w-full rounded-xl overflow-hidden bg-slate-100">
+            <div class="absolute inset-0 flex items-center justify-center text-slate-400">
+                <span class="material-symbols-outlined text-5xl">photo_library</span>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <p class="text-on-surface-variant leading-relaxed">Окажитесь в сердце Православной церкви в одном из самых удивительных мест Карелии.</p>
+            
+            <div class="border-t border-outline-variant/30 pt-4 flex flex-col gap-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant">Стоимость с человека</span>
+                    <span class="font-bold text-primary text-lg">4000 руб</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="w-full bg-primary text-white font-semibold py-4 rounded-xl hover:bg-blue-700 transition-colors">
+            Оставить заявку
+        </button>
+    </div>
+
+    <div class="text-center flex flex-col gap-2 mt-8 mb-4">
+        <h2 class="font-display text-3xl font-bold text-on-surface">Аренда оборудования</h2>
+    </div>
+
+    <div class="bg-blue-50 rounded-2xl border border-blue-100 shadow-sm flex flex-col p-6 gap-6">
+        <div class="flex flex-col gap-2 border-b border-blue-200 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">5. Аренда лодок с мотором 5 л.с. без капитана.</h3>
+        </div>
+        
+        <div class="relative h-64 w-full rounded-xl overflow-hidden bg-slate-100">
+            <div class="absolute inset-0 flex items-center justify-center text-slate-400">
+                <span class="material-symbols-outlined text-5xl">directions_boat</span>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <p class="text-on-surface-variant leading-relaxed">Идеально подойдёт для рыбалки, кемпинга на островах, самостоятельному посещению острова Кроликов.</p>
+            <p class="text-on-surface-variant text-sm">Спасательные жилеты, дождевики, якорь и топливо включены в стоимость.</p>
+            
+            <div class="border-t border-blue-200 pt-4 flex flex-col gap-3">
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant font-medium">Стоимость аренды</span>
+                    <span class="font-bold text-primary text-lg text-right">800 руб./час<br/>или 5000 руб/сутки</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant">Аренда удочек + наживка</span>
+                    <span class="font-bold text-primary">300 руб./час</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant">Аренда спиннингов + блесна</span>
+                    <span class="font-bold text-primary">500 руб/час</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="w-full bg-primary text-white font-semibold py-4 rounded-xl hover:bg-blue-700 transition-colors">
+            Оставить заявку
+        </button>
+    </div>
+
+    <div class="bg-blue-50 rounded-2xl border border-blue-100 shadow-sm flex flex-col p-6 gap-6">
+        <div class="flex flex-col gap-2 border-b border-blue-200 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">6. Аренда весельных лодок</h3>
+        </div>
+        <div class="flex flex-col gap-4">
+            <p class="text-on-surface-variant leading-relaxed">Позволь себе побег от суеты!</p>
+            <div class="flex justify-between items-center">
+                <span class="text-on-surface-variant font-medium">Стоимость аренды</span>
+                <span class="font-bold text-primary text-lg text-right">500 руб./час</span>
+            </div>
+        </div>
+        <button class="w-full bg-primary text-white font-semibold py-4 rounded-xl hover:bg-blue-700 transition-colors">
+            Оставить заявку
+        </button>
+    </div>
+
+    <div class="bg-blue-50 rounded-2xl border border-blue-100 shadow-sm flex flex-col p-6 gap-6">
+        <div class="flex flex-col gap-2 border-b border-blue-200 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">7. Аренда sup-board</h3>
+        </div>
+        <div class="flex flex-col gap-4">
+            <p class="text-on-surface-variant leading-relaxed">Лучшее время сейчас! Оказаться наедине с собой с веслом в руках и самым удивительным приключением твоей жизни!</p>
+            <p class="text-on-surface-variant text-sm">Весло с одной или двумя лопастями на выбор</p>
+            <div class="border-t border-blue-200 pt-4 flex justify-between items-center">
+                <span class="text-on-surface-variant font-medium">Стоимость аренды</span>
+                <span class="font-bold text-primary text-lg text-right">800 руб./час</span>
+            </div>
+        </div>
+        <button class="w-full bg-primary text-white font-semibold py-4 rounded-xl hover:bg-blue-700 transition-colors">
+            Оставить заявку
+        </button>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm flex flex-col p-6 gap-6 mt-8">
+        <div class="flex flex-col gap-2 border-b border-outline-variant/30 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">8. Размещение</h3>
+        </div>
+        
+        <div class="relative h-64 md:h-80 w-full rounded-xl overflow-hidden bg-slate-100">
+            <div class="absolute inset-0 flex items-center justify-center text-slate-400">
+                <span class="material-symbols-outlined text-5xl">holiday_village</span>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <p class="text-on-surface-variant leading-relaxed">Самым удобным способом размещения станет база отдыха Длинный берег. Старт всех прогулок осуществляется с пирса, который находится на территории базы. Комфортабельный отель и рыбный ресторан Ахти порадуют своим гостеприимством.</p>
+            
+            <div class="bg-surface-container p-4 rounded-xl flex flex-col gap-2 mt-2">
+                <a href="https://vk.ru/d_bereg" class="text-primary hover:underline" target="_blank">https://vk.ru/d_bereg</a>
+                <span class="font-medium text-on-surface">Бронирование номеров: <span class="font-bold">89114034034</span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm flex flex-col p-6 gap-6">
+        <div class="flex flex-col gap-2 border-b border-outline-variant/30 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">10. Отзывы</h3>
+        </div>
+        <div class="h-40 flex items-center justify-center bg-slate-50 border border-dashed border-outline-variant rounded-xl">
+            <span class="text-slate-400 italic">Блок для слайдера с отзывами</span>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm flex flex-col p-6 gap-6">
+        <div class="flex flex-col gap-2 border-b border-outline-variant/30 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">11. Местоположение на карте</h3>
+        </div>
+        <div class="h-64 flex items-center justify-center bg-slate-50 border border-dashed border-outline-variant rounded-xl">
+            <span class="text-slate-400 italic">Блок для интеграции Яндекс/Google Карт</span>
+        </div>
+    </div>
+
+</main>
+
+<footer class="bg-slate-900 text-white w-full mt-8">
+    <div class="w-full max-w-4xl mx-auto px-6 py-12 flex flex-col items-center text-center gap-6">
+        <h3 class="font-display text-2xl font-bold">9. Контакты</h3>
+        <div class="w-16 h-1 bg-primary rounded-full"></div>
+        
+        <div class="flex flex-col gap-2 text-slate-300">
+            <p class="text-xl font-bold text-white mb-2">К.т. 89814077430</p>
+            <p>ООО Аквадрайв</p>
+            <p class="text-sm">Лицензия номер Л018-00112-78/01630660</p>
+        </div>
+        
+        <p class="text-slate-500 text-sm mt-8">© 2024 Karelia Water Tours. Все права защищены.</p>
+    </div>
+</footer>
+
+</body>
+</html>

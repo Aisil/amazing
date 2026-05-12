@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель управления сайтом</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f1f5f9; color: #1e293b; min-height: 100vh; }
+        
+        .admin-header { background: #0f172a; color: white; padding: 1.5rem 2rem; position: sticky; top: 0; z-index: 50; }
+        .admin-header h1 { font-size: 1.25rem; font-weight: 700; }
+        .admin-header p { color: #94a3b8; font-size: 0.875rem; margin-top: 0.25rem; }
+        
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+        
+        .card { background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 1.5rem; overflow: hidden; }
+        .card-header { background: #f8fafc; padding: 1rem 1.5rem; border-bottom: 1px solid #e2e8f0; }
+        .card-header h2 { font-size: 1.1rem; font-weight: 700; color: #0284C7; }
+        .card-body { padding: 1.5rem; }
+        
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group:last-child { margin-bottom: 0; }
+        label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 0.4rem; color: #475569; text-transform: uppercase; letter-spacing: 0.03em; }
+        input[type="text"], input[type="password"], textarea { 
+            width: 100%; padding: 0.75rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; 
+            font-family: inherit; font-size: 0.95rem; transition: border-color 0.2s; background: #f8fafc;
+        }
+        input:focus, textarea:focus { outline: none; border-color: #0284C7; background: white; box-shadow: 0 0 0 3px rgba(2,132,199,0.1); }
+        textarea { resize: vertical; min-height: 80px; }
+        
+        .price-row { display: flex; gap: 0.75rem; align-items: flex-end; margin-bottom: 0.75rem; }
+        .price-row .form-group { flex: 1; margin-bottom: 0; }
+        
+        .trip-block { border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem; background: #fafbfc; }
+        .trip-block h3 { font-size: 1rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid #e2e8f0; }
+        
+        .btn-save { 
+            display: block; width: 100%; padding: 1rem; background: #0284C7; color: white; 
+            border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-save:hover { background: #0369a1; }
+        
+        #status { text-align: center; margin-top: 1rem; font-weight: 600; min-height: 1.5rem; }
+        .success { color: #16a34a; }
+        .error { color: #dc2626; }
+        .info { color: #0284C7; }
+        
+        .save-section { background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 1.5rem; margin-bottom: 2rem; }
+        .save-section .form-group { max-width: 300px; }
+        
+        .btn-download { 
+            display: block; width: 100%; padding: 1rem; background: #16a34a; color: white; 
+            border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer;
+            transition: background 0.2s; margin-top: 0.75rem;
+        }
+        .btn-download:hover { background: #15803d; }
+        .buttons-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        .buttons-row .btn-save, .buttons-row .btn-download { flex: 1; min-width: 200px; }
+        .hint { font-size: 0.8rem; color: #64748b; margin-top: 0.75rem; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+<div class="admin-header">
+    <h1>🛠 Панель управления сайтом</h1>
+    <p>Редактируйте тексты, цены и контакты. Сохраняйте через PHP (на хостинге) или скачивайте файл локально.</p>
+</div>
+
+<div class="container">
+
+    <!-- Главный экран -->
+    <div class="card">
+        <div class="card-header"><h2>🏔 Главный экран</h2></div>
+        <div class="card-body">
+            <div class="form-group">
+                <label>Заголовок</label>
+                <input type="text" id="hero-title" value="Путешествия на катере по Ладоге в Карелии">
+            </div>
+            <div class="form-group">
+                <label>Подзаголовок</label>
+                <textarea id="hero-subtitle">Удивительные прогулки для Вашей семьи по уникальным местам наполнение сказочными впечатлениями!</textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- Маршрут 1 -->
+    <div class="card">
+        <div class="card-header"><h2>🐇 1. Путешествие на остров Кроликов</h2></div>
+        <div class="card-body">
+            <div class="form-group">
+                <label>Название</label>
+                <input type="text" id="trip1-title" value="Путешествие на остров Кроликов">
+            </div>
+            <div class="form-group">
+                <label>Описание</label>
+                <textarea id="trip1-desc">Место где каждый взрослый почувствует себя ребёнком! Посетите уникальный контактный зоопарк на острове где кролики живут свободной жизнью.</textarea>
+            </div>
+            <div class="form-group">
+                <label>Доп. информация</label>
+                <input type="text" id="trip1-extras" value="+ посетим Расколотый камень">
+            </div>
+            <div class="form-group">
+                <label>Продолжительность</label>
+                <input type="text" id="trip1-duration" value="1 час">
+            </div>
+            <div class="price-row">
+                <div class="form-group">
+                    <label>Детский до 12 лет</label>
+                    <input type="text" id="trip1-price-child" value="1000 руб">
+                </div>
+                <div class="form-group">
+                    <label>Взрослый</label>
+                    <input type="text" id="trip1-price-adult" value="1300 руб">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Маршрут 2 -->
+    <div class="card">
+        <div class="card-header"><h2>⛰ 2. Остров Вуоратсу через Расколотый камень</h2></div>
+        <div class="card-body">
+            <div class="form-group">
+                <label>Название</label>
+                <input type="text" id="trip2-title" value="Путешествие на остров Вуоратсу через Расколотый камень">
+            </div>
+            <div class="form-group">
+                <label>Описание</label>
+                <textarea id="trip2-desc">Взгляните на Ладожские шхеры с высоты птичьего полёта и скалистый лабиринт островов окажешься у Вас на ладони, когда Вы поднимитесь на вершину острова Вуоратсу.</textarea>
+            </div>
+            <div class="form-group">
+                <label>Продолжительность</label>
+                <input type="text" id="trip2-duration" value="1.30 мин">
+            </div>
+            <div class="price-row">
+                <div class="form-group">
+                    <label>Детский до 12 лет</label>
+                    <input type="text" id="trip2-price-child" value="1100 руб">
+                </div>
+                <div class="form-group">
+                    <label>Взрослый</label>
+                    <input type="text" id="trip2-price-adult" value="2000 руб">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Маршрут 3 -->
+    <div class="card">
+        <div class="card-header"><h2>🏝 3. Путешествие по Ладожским шхерам</h2></div>
+        <div class="card-body">
+            <div class="form-group">
+                <label>Название</label>
+                <input type="text" id="trip3-title" value="Путешествие по Ладожским шхерам">
+            </div>
+            <div class="form-group">
+                <label>Описание</label>
+                <textarea id="trip3-desc">Окунитесь в мир скалистых берегов, архипелага Ладожские шхеры. Эта прогулка для тех, кто хочет увидеть все и сразу!</textarea>
+            </div>
+            <div class="form-group">
+                <label>Список локаций (каждая с новой строки)</label>
+                <textarea id="trip3-locations">Расколотый камень
+Остров Вуоратсу
+Мыс Веры (место силы)
+Залив Кирпичный
+Остров Кроликов</textarea>
+            </div>
+            <div class="form-group">
+                <label>Продолжительность</label>
+                <input type="text" id="trip3-duration" value="2 часа">
+            </div>
+            <div class="price-row">
+                <div class="form-group">
+                    <label>Детский до 12 лет</label>
+                    <input type="text" id="trip3-price-child" value="1300 руб">
+                </div>
+                <div class="form-group">
+                    <label>Взрослый</label>
+                    <input type="text" id="trip3-price-adult" value="2500 руб">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Маршрут 4 -->
+    <div class="card">
+        <div class="card-header"><h2>⛪ 4. Остров Валаам + Ладожские шхеры</h2></div>
+        <div class="card-body">
+            <div class="form-group">
+                <label>Название</label>
+                <input type="text" id="trip4-title" value="Путешествие на остров Валаам + Ладожские шхеры">
+            </div>
+            <div class="form-group">
+                <label>Описание</label>
+                <textarea id="trip4-desc">Окажитесь в сердце Православной церкви в одном из самых удивительных мест Карелии.</textarea>
+            </div>
+            <div class="form-group">
+                <label>Продолжительность</label>
+                <input type="text" id="trip4-duration" value="5-6 часов">
+            </div>
+            <div class="form-group">
+                <label>Стоимость с человека</label>
+                <input type="text" id="trip4-price" value="4000 руб">
+            </div>
+        </div>
+    </div>
+
+    <!-- Аренда лодок с мотором -->
+    <div class="card">
+        <div class="card-header"><h2>🚤 5. Аренда лодок с мотором 5 л.с.</h2></div>
+        <div class="card-body">
+            <div class="form-group">
+                <label>Название</label>
+                <input type="text" id="rent5-title" value="Аренда лодок с мотором 5 л.с. без капитана.">
+            </div>
+            <div class="form-group">
+                <label>Описание</label>
+                <textarea id="rent5-desc">Идеально подойдёт для рыбалки, кемпинга на островах, самостоятельному посещению острова Кроликов.</textarea>
+            </div>
+            <div class="form-group">
+                <label>Примечание</label>
+                <input type="text" id="rent5-note" value="Спасательные жилеты, дождевики, якорь и топливо включены в стоимость.">
+            </div>
+            <div class="form-group">
+                <label>Стоимость аренды</label>
+                <input type="text" id="rent5-price" value="800 руб./час или 5000 руб/сутки">
+            </div>
+            <div class="price-row">
+                <div class="form-group">
+                    <label>Удочки + наживка</label>
+                    <input type="text" id="rent5-fishing" value="300 руб./час">
+                </div>
+                <div class="form-group">
+                    <label>Спиннинги + блесна</label>
+                    <input type="text" id="rent5-spinning" value="500 руб/час">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Аренда весельных лодок -->
+    <div class="card">
+        <div class="card-header"><h2>🚣 6. Аренда весельных лодок</h2></div>
+        <div class="card-body">
+            <div class="form-group">
+                <label>Название</label>
+                <input type="text" id="rent6-title" value="Аренда весельных лодок">
+            </div>
+            <div class="form-group">
+                <label>Описание</label>
+                <textarea id="rent6-desc">Позволь себе побег от суеты!</textarea>
+            </div>
+            <div class="form-group">
+                <label>Стоимость аренды</label>
+                <input type="text" id="rent6-price" value="500 руб./час">
+            </div>
+        </div>
+    </div>
+
+    <!-- Аренда sup-board -->
+    <div class="card">
+        <div class="card-header"><h2>🏄 7. Аренда sup-board</h2></div>
+        <div class="card-body">
+            <div class="form-group">
+                <label>Название</label>
+                <input type="text" id="rent7-title" value="Аренда sup-board">
+            </div>
+            <div class="form-group">
+                <label>Описание</label>
+                <textarea id="rent7-desc">Лучшее время сейчас! Оказаться наедине с собой с веслом в руках и самым удивительным приключением твоей жизни!</textarea>
+            </div>
+            <div class="form-group">
+                <label>Примечание</label>
+                <input type="text" id="rent7-note" value="Весло с одной или двумя лопастями на выбор">
+            </div>
+            <div class="form-group">
+                <label>Стоимость аренды</label>
+                <input type="text" id="rent7-price" value="800 руб./час">
+            </div>
+        </div>
+    </div>
+
+    <!-- Размещение -->
+    <div class="card">
+        <div class="card-header"><h2>🏠 8. Размещение</h2></div>
+        <div class="card-body">
+            <div class="form-group">
+                <label>Описание</label>
+                <textarea id="acc-desc">Самым удобным способом размещения станет база отдыха Длинный берег. Старт всех прогулок осуществляется с пирса, который находится на территории базы. Комфортабельный отель и рыбный ресторан Ахти порадуют своим гостеприимством.</textarea>
+            </div>
+            <div class="price-row">
+                <div class="form-group">
+                    <label>Ссылка ВК</label>
+                    <input type="text" id="acc-link" value="https://vk.ru/d_bereg">
+                </div>
+                <div class="form-group">
+                    <label>Телефон бронирования</label>
+                    <input type="text" id="acc-phone" value="89114034034">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Контакты -->
+    <div class="card">
+        <div class="card-header"><h2>📞 9. Контакты</h2></div>
+        <div class="card-body">
+            <div class="form-group">
+                <label>Телефон</label>
+                <input type="text" id="contact-phone" value="89814077430">
+            </div>
+            <div class="form-group">
+                <label>Компания</label>
+                <input type="text" id="contact-company" value="ООО Аквадрайв">
+            </div>
+            <div class="form-group">
+                <label>Лицензия</label>
+                <input type="text" id="contact-license" value="Лицензия номер Л018-00112-78/01630660">
+            </div>
+        </div>
+    </div>
+
+    <!-- Карта -->
+    <div class="card">
+        <div class="card-header"><h2>📍 11. Координаты карты</h2></div>
+        <div class="card-body">
+            <div class="price-row">
+                <div class="form-group">
+                    <label>Широта (lat)</label>
+                    <input type="text" id="map-lat" value="61.6441">
+                </div>
+                <div class="form-group">
+                    <label>Долгота (lng)</label>
+                    <input type="text" id="map-lng" value="30.6868">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Сохранение -->
+    <div class="save-section">
+        <div class="form-group">
+            <label>Пароль администратора (для сохранения на сервере)</label>
+            <input type="password" id="admin-pass" value="admin" placeholder="Введите пароль">
+        </div>
+        <div class="buttons-row">
+            <button class="btn-save" id="save-btn">💾 Сохранить на сервере (PHP)</button>
+            <button class="btn-download" id="download-btn">📥 Скачать обновлённый index.html</button>
+        </div>
+        <p class="hint">
+            <b>На хостинге:</b> нажмите «Сохранить на сервере» — данные обновятся автоматически.<br>
+            <b>Локально:</b> нажмите «Скачать обновлённый index.html», затем замените старый index.html в папке проекта.
+        </p>
+        <div id="status"></div>
+    </div>
+
+</div>
+
+<script>
+function collectData() {
+    return {
+        hero: {
+            title: document.getElementById('hero-title').value,
+            subtitle: document.getElementById('hero-subtitle').value
+        },
+        trips: [
+            {
+                id: 1,
+                title: document.getElementById('trip1-title').value,
+                description: document.getElementById('trip1-desc').value,
+                extras: document.getElementById('trip1-extras').value,
+                duration: document.getElementById('trip1-duration').value,
+                prices: [
+                    { label: "Стоимость детский билет до 12 лет", value: document.getElementById('trip1-price-child').value },
+                    { label: "Взрослый", value: document.getElementById('trip1-price-adult').value }
+                ],
+                image: ""
+            },
+            {
+                id: 2,
+                title: document.getElementById('trip2-title').value,
+                description: document.getElementById('trip2-desc').value,
+                extras: "",
+                duration: document.getElementById('trip2-duration').value,
+                prices: [
+                    { label: "Стоимость детский до 12 лет", value: document.getElementById('trip2-price-child').value },
+                    { label: "Взрослый", value: document.getElementById('trip2-price-adult').value }
+                ],
+                image: ""
+            },
+            {
+                id: 3,
+                title: document.getElementById('trip3-title').value,
+                description: document.getElementById('trip3-desc').value,
+                extras: "",
+                duration: document.getElementById('trip3-duration').value,
+                locations: document.getElementById('trip3-locations').value.split('\n').filter(l => l.trim()),
+                prices: [
+                    { label: "Стоимость детский до 12 лет", value: document.getElementById('trip3-price-child').value },
+                    { label: "Взрослый", value: document.getElementById('trip3-price-adult').value }
+                ],
+                image: ""
+            },
+            {
+                id: 4,
+                title: document.getElementById('trip4-title').value,
+                description: document.getElementById('trip4-desc').value,
+                extras: "",
+                duration: document.getElementById('trip4-duration').value,
+                prices: [
+                    { label: "Стоимость с человека", value: document.getElementById('trip4-price').value }
+                ],
+                image: ""
+            }
+        ],
+        rentals: [
+            {
+                id: 5,
+                title: document.getElementById('rent5-title').value,
+                description: document.getElementById('rent5-desc').value,
+                note: document.getElementById('rent5-note').value,
+                prices: [
+                    { label: "Стоимость аренды", value: document.getElementById('rent5-price').value },
+                    { label: "Аренда удочек + наживка", value: document.getElementById('rent5-fishing').value },
+                    { label: "Аренда спиннингов + блесна", value: document.getElementById('rent5-spinning').value }
+                ],
+                image: "", icon: "directions_boat"
+            },
+            {
+                id: 6,
+                title: document.getElementById('rent6-title').value,
+                description: document.getElementById('rent6-desc').value,
+                note: "",
+                prices: [
+                    { label: "Стоимость аренды", value: document.getElementById('rent6-price').value }
+                ],
+                image: "", icon: "rowing"
+            },
+            {
+                id: 7,
+                title: document.getElementById('rent7-title').value,
+                description: document.getElementById('rent7-desc').value,
+                note: document.getElementById('rent7-note').value,
+                prices: [
+                    { label: "Стоимость аренды", value: document.getElementById('rent7-price').value }
+                ],
+                image: "", icon: "surfing"
+            }
+        ],
+        accommodation: {
+            title: "Размещение",
+            description: document.getElementById('acc-desc').value,
+            link: document.getElementById('acc-link').value,
+            phone: document.getElementById('acc-phone').value
+        },
+        contacts: {
+            company: document.getElementById('contact-company').value,
+            license: document.getElementById('contact-license').value,
+            phone: document.getElementById('contact-phone').value
+        },
+        reviews: { title: "Отзывы", items: [] },
+        map: {
+            lat: parseFloat(document.getElementById('map-lat').value),
+            lng: parseFloat(document.getElementById('map-lng').value),
+            zoom: 12
+        }
+    };
+}
+
+// Скачать обновлённый index.html
+document.getElementById('download-btn').addEventListener('click', () => {
+    const d = collectData();
+
+    // Генерируем список локаций для маршрута 3
+    let locationsHtml = '';
+    if (d.trips[2].locations && d.trips[2].locations.length > 0) {
+        locationsHtml = '<ul class="list-disc list-inside text-on-surface-variant leading-relaxed">';
+        d.trips[2].locations.forEach(loc => { locationsHtml += '<li>' + loc + '</li>'; });
+        locationsHtml += '</ul>';
+    }
+
+    // Генерируем полный HTML
+    const html = `<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>${d.hero.title}</title>
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#0284C7",
+                        surface: "#f8fafc",
+                        "on-surface": "#1e293b",
+                        "on-surface-variant": "#475569",
+                        "surface-container": "#f1f5f9",
+                        "outline-variant": "#cbd5e1"
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                        display: ["Montserrat", "sans-serif"]
+                    }
+                }
+            }
+        }
+    <\/script>
+</head>
+<body class="bg-surface text-on-surface font-sans antialiased">
+
+<header class="bg-white/90 backdrop-blur-md shadow-sm w-full sticky top-0 z-50">
+    <div class="flex justify-between items-center w-full px-4 md:px-8 py-4 max-w-7xl mx-auto">
+        <div class="font-display text-xl font-bold text-on-surface">
+            Karelia Water Tours
+        </div>
+        <nav class="hidden md:flex gap-6 items-center">
+            <a class="text-primary font-bold border-b-2 border-primary pb-1 uppercase text-xs tracking-wider" href="#trips">Маршруты</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors uppercase text-xs tracking-wider" href="#rentals">Аренда</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors uppercase text-xs tracking-wider" href="#accommodation">Размещение</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors uppercase text-xs tracking-wider" href="#contacts">Контакты</a>
+        </nav>
+        <button class="hidden md:block bg-primary text-white px-6 py-2 rounded-full font-medium hover:bg-blue-700 transition-colors">
+            Забронировать
+        </button>
+    </div>
+</header>
+
+<section class="relative w-full h-[80vh] flex items-center justify-center m-0 p-0 overflow-hidden">
+    <div class="absolute inset-0 z-0 w-full h-full">
+        <img alt="Ладожские шхеры" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1558284566-b2585f8f8fce?auto=format&fit=crop&q=80&w=2000"/>
+        <div class="absolute inset-0 bg-slate-900/40"></div>
+    </div>
+    <div class="relative z-10 text-center text-white px-4 flex flex-col items-center gap-6 max-w-4xl">
+        <h1 class="font-display text-4xl md:text-6xl font-bold leading-tight drop-shadow-lg">
+            ${d.hero.title}
+        </h1>
+        <p class="text-lg md:text-xl font-medium drop-shadow-md">
+            ${d.hero.subtitle}
+        </p>
+        <a href="#trips" class="mt-4 inline-block bg-white text-primary font-semibold px-8 py-4 rounded-full shadow-lg hover:scale-105 transition-transform duration-300">
+            Выбрать маршрут
+        </a>
+    </div>
+</section>
+
+<main class="w-full max-w-3xl mx-auto px-4 py-16 flex flex-col gap-12">
+    
+    <div id="trips" class="text-center flex flex-col gap-2 mb-4">
+        <h2 class="font-display text-3xl font-bold text-on-surface">Наши маршруты</h2>
+    </div>
+
+    <!-- 1 -->
+    <div class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm flex flex-col p-6 gap-6">
+        <div class="flex flex-col gap-2 border-b border-outline-variant/30 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">1. ${d.trips[0].title}</h3>
+            <span class="bg-blue-50 text-primary w-fit px-3 py-1 rounded-full text-sm font-semibold">${d.trips[0].duration}</span>
+        </div>
+        <div class="relative h-64 md:h-80 w-full rounded-xl overflow-hidden bg-slate-100">
+            <div class="absolute inset-0 flex items-center justify-center text-slate-400">
+                <span class="material-symbols-outlined text-5xl">photo_library</span>
+            </div>
+        </div>
+        <div class="flex flex-col gap-4">
+            <p class="text-on-surface-variant leading-relaxed">${d.trips[0].description}</p>
+            ${d.trips[0].extras ? '<p class="text-on-surface-variant font-semibold">' + d.trips[0].extras + '</p>' : ''}
+            <div class="border-t border-outline-variant/30 pt-4 flex flex-col gap-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant">${d.trips[0].prices[0].label}</span>
+                    <span class="font-bold text-primary text-lg">${d.trips[0].prices[0].value}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant">${d.trips[0].prices[1].label}</span>
+                    <span class="font-bold text-primary text-lg">${d.trips[0].prices[1].value}</span>
+                </div>
+            </div>
+        </div>
+        <button class="w-full bg-primary text-white font-semibold py-4 rounded-xl hover:bg-blue-700 transition-colors">Оставить заявку</button>
+    </div>
+
+    <!-- 2 -->
+    <div class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm flex flex-col p-6 gap-6">
+        <div class="flex flex-col gap-2 border-b border-outline-variant/30 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">2. ${d.trips[1].title}</h3>
+            <span class="bg-blue-50 text-primary w-fit px-3 py-1 rounded-full text-sm font-semibold">${d.trips[1].duration}</span>
+        </div>
+        <div class="relative h-64 md:h-80 w-full rounded-xl overflow-hidden bg-slate-100">
+            <div class="absolute inset-0 flex items-center justify-center text-slate-400">
+                <span class="material-symbols-outlined text-5xl">photo_library</span>
+            </div>
+        </div>
+        <div class="flex flex-col gap-4">
+            <p class="text-on-surface-variant leading-relaxed">${d.trips[1].description}</p>
+            <div class="border-t border-outline-variant/30 pt-4 flex flex-col gap-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant">${d.trips[1].prices[0].label}</span>
+                    <span class="font-bold text-primary text-lg">${d.trips[1].prices[0].value}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant">${d.trips[1].prices[1].label}</span>
+                    <span class="font-bold text-primary text-lg">${d.trips[1].prices[1].value}</span>
+                </div>
+            </div>
+        </div>
+        <button class="w-full bg-primary text-white font-semibold py-4 rounded-xl hover:bg-blue-700 transition-colors">Оставить заявку</button>
+    </div>
+
+    <!-- 3 -->
+    <div class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm flex flex-col p-6 gap-6">
+        <div class="flex flex-col gap-2 border-b border-outline-variant/30 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">3. ${d.trips[2].title}</h3>
+            <span class="bg-blue-50 text-primary w-fit px-3 py-1 rounded-full text-sm font-semibold">${d.trips[2].duration}</span>
+        </div>
+        <div class="relative h-64 md:h-80 w-full rounded-xl overflow-hidden bg-slate-100">
+            <div class="absolute inset-0 flex items-center justify-center text-slate-400">
+                <span class="material-symbols-outlined text-5xl">photo_library</span>
+            </div>
+        </div>
+        <div class="flex flex-col gap-4">
+            <p class="text-on-surface-variant leading-relaxed">${d.trips[2].description}</p>
+            ${locationsHtml}
+            <div class="border-t border-outline-variant/30 pt-4 flex flex-col gap-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant">${d.trips[2].prices[0].label}</span>
+                    <span class="font-bold text-primary text-lg">${d.trips[2].prices[0].value}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant">${d.trips[2].prices[1].label}</span>
+                    <span class="font-bold text-primary text-lg">${d.trips[2].prices[1].value}</span>
+                </div>
+            </div>
+        </div>
+        <button class="w-full bg-primary text-white font-semibold py-4 rounded-xl hover:bg-blue-700 transition-colors">Оставить заявку</button>
+    </div>
+
+    <!-- 4 -->
+    <div class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm flex flex-col p-6 gap-6">
+        <div class="flex flex-col gap-2 border-b border-outline-variant/30 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">4. ${d.trips[3].title}</h3>
+            <span class="bg-blue-50 text-primary w-fit px-3 py-1 rounded-full text-sm font-semibold">${d.trips[3].duration}</span>
+        </div>
+        <div class="relative h-64 md:h-80 w-full rounded-xl overflow-hidden bg-slate-100">
+            <div class="absolute inset-0 flex items-center justify-center text-slate-400">
+                <span class="material-symbols-outlined text-5xl">photo_library</span>
+            </div>
+        </div>
+        <div class="flex flex-col gap-4">
+            <p class="text-on-surface-variant leading-relaxed">${d.trips[3].description}</p>
+            <div class="border-t border-outline-variant/30 pt-4 flex flex-col gap-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant">${d.trips[3].prices[0].label}</span>
+                    <span class="font-bold text-primary text-lg">${d.trips[3].prices[0].value}</span>
+                </div>
+            </div>
+        </div>
+        <button class="w-full bg-primary text-white font-semibold py-4 rounded-xl hover:bg-blue-700 transition-colors">Оставить заявку</button>
+    </div>
+
+    <!-- Аренда -->
+    <div id="rentals" class="text-center flex flex-col gap-2 mt-8 mb-4">
+        <h2 class="font-display text-3xl font-bold text-on-surface">Аренда оборудования</h2>
+    </div>
+
+    <!-- 5 -->
+    <div class="bg-blue-50 rounded-2xl border border-blue-100 shadow-sm flex flex-col p-6 gap-6">
+        <div class="flex flex-col gap-2 border-b border-blue-200 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">5. ${d.rentals[0].title}</h3>
+        </div>
+        <div class="relative h-64 w-full rounded-xl overflow-hidden bg-slate-100">
+            <div class="absolute inset-0 flex items-center justify-center text-slate-400">
+                <span class="material-symbols-outlined text-5xl">directions_boat</span>
+            </div>
+        </div>
+        <div class="flex flex-col gap-4">
+            <p class="text-on-surface-variant leading-relaxed">${d.rentals[0].description}</p>
+            ${d.rentals[0].note ? '<p class="text-on-surface-variant text-sm">' + d.rentals[0].note + '</p>' : ''}
+            <div class="border-t border-blue-200 pt-4 flex flex-col gap-3">
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant font-medium">${d.rentals[0].prices[0].label}</span>
+                    <span class="font-bold text-primary text-lg text-right">${d.rentals[0].prices[0].value.replace(' или ', '<br/>или ')}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant">${d.rentals[0].prices[1].label}</span>
+                    <span class="font-bold text-primary">${d.rentals[0].prices[1].value}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-on-surface-variant">${d.rentals[0].prices[2].label}</span>
+                    <span class="font-bold text-primary">${d.rentals[0].prices[2].value}</span>
+                </div>
+            </div>
+        </div>
+        <button class="w-full bg-primary text-white font-semibold py-4 rounded-xl hover:bg-blue-700 transition-colors">Оставить заявку</button>
+    </div>
+
+    <!-- 6 -->
+    <div class="bg-blue-50 rounded-2xl border border-blue-100 shadow-sm flex flex-col p-6 gap-6">
+        <div class="flex flex-col gap-2 border-b border-blue-200 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">6. ${d.rentals[1].title}</h3>
+        </div>
+        <div class="flex flex-col gap-4">
+            <p class="text-on-surface-variant leading-relaxed">${d.rentals[1].description}</p>
+            <div class="flex justify-between items-center">
+                <span class="text-on-surface-variant font-medium">${d.rentals[1].prices[0].label}</span>
+                <span class="font-bold text-primary text-lg text-right">${d.rentals[1].prices[0].value}</span>
+            </div>
+        </div>
+        <button class="w-full bg-primary text-white font-semibold py-4 rounded-xl hover:bg-blue-700 transition-colors">Оставить заявку</button>
+    </div>
+
+    <!-- 7 -->
+    <div class="bg-blue-50 rounded-2xl border border-blue-100 shadow-sm flex flex-col p-6 gap-6">
+        <div class="flex flex-col gap-2 border-b border-blue-200 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">7. ${d.rentals[2].title}</h3>
+        </div>
+        <div class="flex flex-col gap-4">
+            <p class="text-on-surface-variant leading-relaxed">${d.rentals[2].description}</p>
+            ${d.rentals[2].note ? '<p class="text-on-surface-variant text-sm">' + d.rentals[2].note + '</p>' : ''}
+            <div class="border-t border-blue-200 pt-4 flex justify-between items-center">
+                <span class="text-on-surface-variant font-medium">${d.rentals[2].prices[0].label}</span>
+                <span class="font-bold text-primary text-lg text-right">${d.rentals[2].prices[0].value}</span>
+            </div>
+        </div>
+        <button class="w-full bg-primary text-white font-semibold py-4 rounded-xl hover:bg-blue-700 transition-colors">Оставить заявку</button>
+    </div>
+
+    <!-- 8. Размещение -->
+    <div id="accommodation" class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm flex flex-col p-6 gap-6 mt-8">
+        <div class="flex flex-col gap-2 border-b border-outline-variant/30 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">8. ${d.accommodation.title}</h3>
+        </div>
+        <div class="relative h-64 md:h-80 w-full rounded-xl overflow-hidden bg-slate-100">
+            <div class="absolute inset-0 flex items-center justify-center text-slate-400">
+                <span class="material-symbols-outlined text-5xl">holiday_village</span>
+            </div>
+        </div>
+        <div class="flex flex-col gap-4">
+            <p class="text-on-surface-variant leading-relaxed">${d.accommodation.description}</p>
+            <div class="bg-surface-container p-4 rounded-xl flex flex-col gap-2 mt-2">
+                <a href="${d.accommodation.link}" class="text-primary hover:underline" target="_blank">${d.accommodation.link}</a>
+                <span class="font-medium text-on-surface">Бронирование номеров: <span class="font-bold">${d.accommodation.phone}</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10. Отзывы -->
+    <div class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm flex flex-col p-6 gap-6">
+        <div class="flex flex-col gap-2 border-b border-outline-variant/30 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">10. Отзывы</h3>
+        </div>
+        <div class="h-40 flex items-center justify-center bg-slate-50 border border-dashed border-outline-variant rounded-xl">
+            <span class="text-slate-400 italic">Блок для слайдера с отзывами</span>
+        </div>
+    </div>
+
+    <!-- 11. Карта -->
+    <div class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm flex flex-col p-6 gap-6">
+        <div class="flex flex-col gap-2 border-b border-outline-variant/30 pb-4">
+            <h3 class="font-display text-2xl font-bold text-on-surface">11. Местоположение на карте</h3>
+        </div>
+        <div id="map" class="h-64 md:h-96 w-full rounded-xl overflow-hidden z-0"></div>
+    </div>
+
+</main>
+
+<footer id="contacts" class="bg-slate-900 text-white w-full mt-8">
+    <div class="w-full max-w-4xl mx-auto px-6 py-12 flex flex-col items-center text-center gap-6">
+        <h3 class="font-display text-2xl font-bold">9. Контакты</h3>
+        <div class="w-16 h-1 bg-primary rounded-full"></div>
+        <div class="flex flex-col gap-2 text-slate-300">
+            <p class="text-xl font-bold text-white mb-2">К.т. ${d.contacts.phone}</p>
+            <p>${d.contacts.company}</p>
+            <p class="text-sm">${d.contacts.license}</p>
+        </div>
+        <p class="text-slate-500 text-sm mt-8">© ${new Date().getFullYear()} Karelia Water Tours. Все права защищены.</p>
+    </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""><\/script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var map = L.map('map').setView([${d.map.lat}, ${d.map.lng}], ${d.map.zoom});
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+        L.marker([${d.map.lat}, ${d.map.lng}]).addTo(map)
+            .bindPopup('<b>${d.contacts.company}</b><br>Точка отправления')
+            .openPopup();
+    });
+<\/script>
+
+</body>
+</html>`;
+
+    const blob = new Blob([html], { type: 'text/html; charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'index.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    
+    const status = document.getElementById('status');
+    status.textContent = '✅ Файл index.html скачан! Замените им старый index.html в папке проекта.';
+    status.className = 'success';
+});
+
+// Сохранить на сервере через PHP
+document.getElementById('save-btn').addEventListener('click', async () => {
+    const status = document.getElementById('status');
+    status.textContent = 'Сохранение...';
+    status.className = 'info';
+
+    const password = document.getElementById('admin-pass').value;
+    const data = collectData();
+
+    try {
+        const response = await fetch('api.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: password, data: data })
+        });
+        const result = await response.json();
+        if (response.ok && result.success) {
+            status.textContent = '✅ Данные успешно сохранены на сервере!';
+            status.className = 'success';
+        } else {
+            throw new Error(result.error || 'Ошибка сохранения');
+        }
+    } catch (error) {
+        status.textContent = '❌ ' + error.message + ' — используйте кнопку «Скачать data.json» для локальной работы.';
+        status.className = 'error';
+    }
+});
+</script>
+
+</body>
+</html>
